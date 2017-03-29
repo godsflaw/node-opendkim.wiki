@@ -1,3 +1,6 @@
+# Node OpenDKIM
+A native binding to [libopendkim](http://www.opendkim.org/libopendkim/).
+
 ## API Processing
 * [opendkim.header()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.header()): Process a header.
 * [opendkim.eoh()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.eoh()): Identify end of headers.
