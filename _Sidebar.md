@@ -14,7 +14,7 @@
 * [opendkim.chunk_end()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.chunk_end())
 
 ## API Signing
-* [opendkim.sign()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sign()): get ready to sign a message.
+* [opendkim.sign()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sign())
 
 ## API Verifying
-* [opendkim.verify()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.verify()): get ready to verify a message.
+* [opendkim.verify()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.verify())
