@@ -15,33 +15,30 @@ Type: `undefined`
 
 ## EXAMPLE
 ```js                                                                           
-try {                                                                           
-  var opendkim = new OpenDKIM();                                                
-  opendkim.verify({                                                             
-    id: undefined // optional (default: undefined)                              
-  });                                                                           
-                                                                                
-  // Adding one header at a time, when finished call opendkim.eoh()             
-  var header = 'From: <herp@derp.com>';                                         
-  opendkim.header({                                                             
-      header: header,                                                           
-      length: header.length                                                     
-  });                                                                           
-  opendkim.eoh();                                                               
-                                                                                
-  // Adding body chunks, when finished call opendkim.eom().  This too           
-  // can take many chunks.  Do NOT include the terminating DOT.                 
-  // NOTE: alternatively, one can use opendkim.chunk() in place of               
-  // opendkim.header(), opendkim.eoh(), opendkim.body() and call                
-  // opendkim.eom() after.                                                      
-  var body = 'this is a test';                                                  
-  opendkim.body({                                                               
-      body: body,                                                               
-      length: body.length                                                       
-  });                                                                           
-  // This does the final validation, and will throw an error if there is one.   
-  opendkim.eom();                                                               
-} catch (err) {                                                                 
-  console.log(err);                                                             
-}                                                                               
+try {
+  var opendkim = new OpenDKIM();
+  opendkim.verify({
+    id: undefined // optional (default: undefined)
+  });
+
+  // Adding one header at a time, when finished call opendkim.eoh()
+  var header = 'From: <herp@derp.com>';
+  opendkim.header({
+      header: header,
+      length: header.length
+  });
+  opendkim.eoh();
+
+  // Adding body chunks, when finished call opendkim.eom().  This too
+  // can take many chunks.  Do NOT include the terminating DOT.
+ var body = 'this is a test';
+  opendkim.body({
+      body: body,
+      length: body.length
+  });
+  // This does the final validation, and will throw an error if there is one. 
+  opendkim.eom();
+} catch (err) {
+  console.log(err);
+}
 ```
