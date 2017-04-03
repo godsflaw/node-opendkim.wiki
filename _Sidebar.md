@@ -1,5 +1,5 @@
 ## Home
-* [OpenDKIM](https://github.com/godsflaw/node-opendkim/wiki)
+* [Node OpenDKIM](https://github.com/godsflaw/node-opendkim/wiki)
 
 ## API Administration
 * [OpenDKIM.new()](https://github.com/godsflaw/node-opendkim/wiki/OpenDKIM.new())
