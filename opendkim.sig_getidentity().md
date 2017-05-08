@@ -18,13 +18,10 @@ Type: `undefined`
 try {
   var opendkim = new OpenDKIM();
 
-  opendkim.query_method('DKIM_QUERY_FILE');
-  opendkim.query_info('../fixtures/testkeys');
-
   opendkim.verify({id: undefined});
   opendkim.chunk({
-    message: messages.good,
-    length: messages.good.length
+    message: message,
+    length: message.length
   });
   opendkim.chunk_end();
   opendkim.sig_getidentity();
