@@ -6,8 +6,8 @@ Type: `undefined`
 
 ## RETURN VALUES
 * throws an error if
-** The function was called before `opendkim.chunk_end()` or `opendkim.eom()` and thus `opendkim.verify()`
-** The message represented was not signed.
+  * The function was called before `opendkim.chunk_end()` or `opendkim.eom()` and thus `opendkim.verify()`
+  * The message represented was not signed.
 * returns the identity string on success.
 
 ## NOTES
