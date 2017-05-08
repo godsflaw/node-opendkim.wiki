@@ -18,6 +18,9 @@
 
 ## API Verifying
 * [opendkim.verify()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.verify())
+* [opendkim.get_signature()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.get_signature())
+* [opendkim.sig_getidentity()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_getidentity())
+
 
 ## API Utility
 * [opendkim.query_info()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.query_info())
