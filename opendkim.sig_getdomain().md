@@ -1,5 +1,5 @@
 ## DESCRIPTION
-This call retrieves the signing domain from the signature ultimately used to verify a message.  This can be called after `opendkim.eoh()`.  This function uses the signature handle found by `opendkim.get_signature()` to pull the domain from.  Internally, this function calls `opendkim.get_signature()`, so there is no need to explicitly call it yourself.
+This call retrieves the domain from the signature ultimately used to verify a message.  This can be called after `opendkim.eoh()`.  This function uses the signature handle found by `opendkim.get_signature()` to pull the domain from.  Internally, this function calls `opendkim.get_signature()`, so there is no need to explicitly call it yourself.
 
 ## ARGUMENTS
 Type: `undefined`
