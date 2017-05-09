@@ -24,7 +24,7 @@ try {
     length: message.length
   });
   opendkim.chunk_end();
-  opendkim.sig_getidentity();
+  var identity = opendkim.sig_getidentity();
 } catch (err) {
   console.log(err);
 }
