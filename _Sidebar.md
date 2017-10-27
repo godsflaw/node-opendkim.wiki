@@ -4,6 +4,7 @@
 ## API Administration
 * [OpenDKIM.new()](https://github.com/godsflaw/node-opendkim/wiki/OpenDKIM.new())
 * [opendkim.flush_cache()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.flush_cache())
+* [opendkim.lib_feature()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.lib_feature())
 
 ## API Processing
 * [opendkim.header()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.header())
