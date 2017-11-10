@@ -29,7 +29,7 @@ try {
     console.log(
       'Error: ' + err.message + ', ' +
       opendkim.sig_geterrorstr(err_code)
-    );    
+    );
   }
 }
 ```
