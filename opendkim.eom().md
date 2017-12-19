@@ -1,20 +1,22 @@
 ## DESCRIPTION
-Denote end-of-message for a message. When verifying, process signatures in order; when signing, compute all signatures.  `opendkim.eom()` is called after the entire body of the message has been passed to the API via zero or more calls to `opendkim.body()`.                         
+Denote end-of-message for a message. When verifying, process signatures in order; when signing, compute all signatures.  `opendkim.eom()` is called after the entire body of the message has been passed to the API via zero or more calls to `opendkim.body()`. 
                                                                                 
-**For more information:**                                                           
+**For more information:**
 http://www.opendkim.org/libopendkim/dkim_eom.html
 
 ## ARGUMENTS
 Type: `undefined` 
 
-## RETURN VALUES                                                              
+## RETURN VALUES                                                        
+* Returns opendkim object
+* If passed `{testkey: true}`, returns a bool indicating if the key is a test key
 * On failure, an exception is thrown that indicates the cause of the problem.
 
 ## NOTES
-* By default, when verifying, this function processes all signatures, in order. If the `DKIM_LIBFLAGS_VERIFYONE` flag is set on the library, then processing will stop after one good signature is found. There may be other signatures before or after that one in the message whose evaluation might be meaningful to the calling application.  In that case, the calling application should use the final handling callback (see `opendkim.set_final()` to get an opportunity to process all of the signatures and possibly reorder them as per the application's preference. With the above flag set, this function will use the signatures as reordered by that function (or in arrival order if no reordering is done) and act on the first valid one, or the first one if none are valid.                                         
+* By default, when verifying, this function processes all signatures, in order. If the `DKIM_LIBFLAGS_VERIFYONE` flag is set on the library, then processing will stop after one good signature is found. There may be other signatures before or after that one in the message whose evaluation might be meaningful to the calling application.  In that case, the calling application should use the final handling callback (see `opendkim.set_final()` to get an opportunity to process all of the signatures and possibly reorder them as per the application's preference. With the above flag set, this function will use the signatures as reordered by that function (or in arrival order if no reordering is done) and act on the first valid one, or the first one if none are valid.
 
 ## EXAMPLE
-```js                                                                           
+```js
 try {
   var opendkim = new OpenDKIM();
   opendkim.verify({
