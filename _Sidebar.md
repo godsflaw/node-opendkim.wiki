@@ -17,17 +17,17 @@
 ## API Signing
 * [opendkim.sign()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sign())
 
+## API Utility
+* [opendkim.query_info()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.query_info())
+* [opendkim.query_method()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.query_method())
+* [opendkim.tmpdir()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.tmpdir())
+
 ## API Verifying
+* [opendkim.ohdrs()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.ohdrs())
+* [opendkim.get_signature()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.get_signature())
 * [opendkim.sig_getdomain()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_getdomain())
 * [opendkim.sig_geterror()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_geterror())
 * [opendkim.sig_geterrorstr()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_geterrorstr())
 * [opendkim.sig_getidentity()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_getidentity())
 * [opendkim.sig_getselector()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_getselector())
-* [opendkim.get_signature()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.get_signature())
-* [opendkim.ohdrs()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.ohdrs())
 * [opendkim.verify()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.verify())
-
-## API Utility
-* [opendkim.query_info()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.query_info())
-* [opendkim.query_method()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.query_method())
-* [opendkim.tmpdir()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.tmpdir())
