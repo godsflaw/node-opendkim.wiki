@@ -23,23 +23,91 @@ Type: `Object`
 * `DKIM_STAT_INVALID` is thrown if, for example, a signing handle using 'sha256' is requested when the library was not compiled against a version of OpenSSL that had support for that hash algorithm.                                   
 - The context for signing is now stored -- under the hood -- with the `OpenDKIM` instance.                                                                   
                                       
-
-## EXAMPLE
-```js                                                                           
-try {
-  var opendkim = new OpenDKIM();
-  opendkim.sign({
-    id: undefined, // optional (default: undefined)
-    secretkey: 'testkey',
-    selector: 'a1b2c3',
-    domain: 'example.com',
-    hdrcanon: 'relaxed',
-    bodycanon: 'relaxed',
-    signalg: 'sha256',
-    signalg: 'sha256',
-    length: -1     // optional (default: -1)
-  });
-} catch (err) {
-  console.log(err);
-}
+## EXAMPLE (async/await)                                                                                 
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+async function sign(message) {                                                                           
+  try {                                                                                                  
+    var opendkim = new OpenDKIM();                                                                       
+    await opendkim.sign({                                                                                
+      id: undefined, // optional (default: undefined)                                                    
+      secretkey: 'testkey',                                                                              
+      selector: 'a1b2c3',                                                                                
+      domain: 'example.com',                                                                             
+      hdrcanon: 'relaxed',                                                                               
+      bodycanon: 'relaxed',                                                                              
+      signalg: 'sha256',                                                                                 
+      signalg: 'sha256',                                                                                 
+      length: -1     // optional (default: -1)                                                           
+    });                                                                                                  
+  } catch (err) {                                                                                        
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
+```                                                                                                      
+                                                                                                         
+## EXAMPLE (sync)                                                                                        
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function sign_sync(message) {                                                                            
+  try {                                                                                                  
+    var opendkim = new OpenDKIM();                                                                       
+    opendkim.sign_sync({                                                                                 
+      id: undefined, // optional (default: undefined)                                                    
+      secretkey: 'testkey',                                                                              
+      selector: 'a1b2c3',                                                                                
+      domain: 'example.com',                                                                             
+      hdrcanon: 'relaxed',                                                                               
+      bodycanon: 'relaxed',                                                                              
+      signalg: 'sha256',                                                                                 
+      signalg: 'sha256',                                                                                 
+      length: -1     // optional (default: -1)                                                           
+    });                                                                                                  
+  } catch (err) {                                                                                        
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
+```
+## EXAMPLE (errback)                                                                                     
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function sign(message, callback) {                                                                       
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  var options = {                                                                                        
+    id: undefined, // optional (default: undefined)                                                      
+    secretkey: 'testkey',                                                                                
+    selector: 'a1b2c3',                                                                                  
+    domain: 'example.com',                                                                               
+    hdrcanon: 'relaxed',                                                                                 
+    bodycanon: 'relaxed',                                                                                
+    signalg: 'sha256',                                                                                   
+    signalg: 'sha256',                                                                                   
+    length: -1     // optional (default: -1)                                                             
+  });                                                                                                    
+                                                                                                         
+  opendkim.sign(options, function (err, result) {                                                        
+    if (err) {                                                                                           
+      return callback(err, result);                                                                      
+    }                                                                                                    
+                                                                                                         
+    callback(err, result);                                                                               
+  });                                                                                                    
+}                                                                                                        
+                                                                                                         
+sign(message, function (err, result) {                                                                   
+  if (err) {                                                                                             
+    // handle error                                                                                      
+    console.log(err);                                                                                    
+    return;                                                                                              
+  }                                                                                                      
+                                                                                                         
+  // success                                                                                             
+});                                                                                                      
 ```
