@@ -19,19 +19,103 @@ Type: `undefined`
 ## NOTES
 * throws an error if there is simply no signature on the message.
 
-## EXAMPLE
-```js                                                                           
-try {
-  var opendkim = new OpenDKIM();
-
-  opendkim.verify({id: undefined});
-  opendkim.chunk({
-    message: message,
-    length: message.length
-  });
-  opendkim.chunk_end();
-  var canonlen = opendkim.sig_getcanonlen();
-} catch (err) {
-  console.log(err);
-}
+## EXAMPLE (async/await)                                                                                 
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+async function verify(message) {                                                                         
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  try {                                                                                                  
+    await opendkim.verify({id: undefined});                                                              
+    await opendkim.chunk({                                                                               
+      message: message,                                                                                  
+      length: message.length                                                                             
+    });                                                                                                  
+    await opendkim.chunk_end();                                                                          
+    var canonlen = opendkim.sig_getcanonlen();                                                           
+    console.log('message length: ' + canonlen.msglen);                                                   
+    console.log('canonicalized length: ' + canonlen.canonlen);                                           
+    console.log('signature length limit: ' + canonlen.signlen);                                          
+  } catch (err) {                                                                                        
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
+```                                                                                                      
+                                                                                                         
+## EXAMPLE (sync)                                                                                        
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function verify_sync(message) {                                                                          
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  try {                                                                                                  
+    opendkim.verify_sync({id: undefined});                                                               
+    opendkim.chunk_sync({                                                                                
+      message: message,                                                                                  
+      length: message.length                                                                             
+    });                                                                                                  
+    opendkim.chunk_end_sync();                                                                           
+    var canonlen = opendkim.sig_getcanonlen();                                                           
+    console.log('message length: ' + canonlen.msglen);                                                   
+    console.log('canonicalized length: ' + canonlen.canonlen);                                           
+    console.log('signature length limit: ' + canonlen.signlen);                                          
+  } catch (err) {                                                                                        
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
 ```
+## EXAMPLE (errback)                                                                                     
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function verify(message, callback) {                                                                     
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  opendkim.verify({id: undefined}, function (err, result) {                                              
+    if (err) {                                                                                           
+      return callback(err, result);                                                                      
+    }                                                                                                    
+                                                                                                         
+    var options = {                                                                                      
+      message: message,                                                                                  
+      length: message.length                                                                             
+    };                                                                                                   
+                                                                                                         
+    opendkim.chunk(options, function (err, result) {                                                     
+      if (err) {                                                                                         
+        return callback(err, result);                                                                    
+      }                                                                                                  
+                                                                                                         
+      opendkim.chunk_end(function (err, result) {                                                        
+        if (err) {                                                                                       
+          console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                               
+          return callback(err, result);                                                                  
+        }                                                                                                
+                                                                                                         
+        var canonlen = opendkim.sig_getcanonlen();                                                       
+                                                                                                         
+        return callback(err, canonlen);                                                                  
+      });                                                                                                
+    });                                                                                                  
+  });                                                                                                    
+}                                                                                                        
+                                                                                                         
+verify(message, function (err, canonlen) {                                                               
+  if (err) {                                                                                             
+    // handle error                                                                                      
+    console.log(err);                                                                                    
+    return;                                                                                              
+  }                                                                                                      
+                                                                                                         
+  // success                                                                                             
+  console.log('message length: ' + canonlen.msglen);                                                     
+  console.log('canonicalized length: ' + canonlen.canonlen);                                             
+  console.log('signature length limit: ' + canonlen.signlen);                                            
+});
