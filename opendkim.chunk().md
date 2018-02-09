@@ -21,24 +21,92 @@ Type: `Object`
 ## NOTES
 * Dot stuffing and the terminating dot in the message body are expected to be removed by the caller.  If they appear within body, they are assumed to be part of the message body and will be included in the hashed data. This is true of any content modification that might be done by the MTA.
 
-## EXAMPLE
-```js                                                                           
-try {
-  var opendkim = new OpenDKIM();
-  opendkim.verify({
-    id: undefined // optional (default: undefined)
-  });
-
-  // Adding body chunks, when finished call opendkim.eom().  This too
-  // can take many chunks.  Do NOT include the terminating DOT.
-  var message = 'From: <herp@derp.com>\r\n';
-  message += '\r\n';
-  message += 'this is a test';
-  opendkim.chunk({
-    message: message,
-    length: message.length
-  });
-} catch (err) {
-  console.log(err);
-}
+## EXAMPLE (async/await)                                                                                 
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+async function verify(message) {                                                                         
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  try {                                                                                                  
+    await opendkim.verify({id: undefined});                                                              
+    await opendkim.chunk({                                                                               
+      message: message,                                                                                  
+      length: message.length                                                                             
+    });                                                                                                  
+    await opendkim.chunk_end();                                                                          
+  } catch (err) {                                                                                        
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
+```                                                                                                      
+                                                                                                         
+## EXAMPLE (sync)                                                                                        
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function verify_sync(message) {                                                                          
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  try {                                                                                                  
+    opendkim.verify_sync({id: undefined});                                                               
+    opendkim.chunk_sync({                                                                                
+      message: message,                                                                                  
+      length: message.length                                                                             
+    });                                                                                                  
+    opendkim.chunk_end_sync();                                                                           
+  } catch (err) {                                                                                        
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(err);                                                                                    
+  }                                                                                                      
+}                                                                                                        
+```                                                                                                      
+                                                                                                         
+## EXAMPLE (errback)                                                                                     
+                                                                                                         
+```js                                                                                                    
+const OpenDKIM = require('node-opendkim');                                                               
+                                                                                                         
+function verify(message, callback) {                                                                     
+  var opendkim = new OpenDKIM();                                                                         
+                                                                                                         
+  opendkim.verify({id: undefined}, function (err, result) {                                              
+    if (err) {                                                                                           
+      return callback(err, result);                                                                      
+    }                                                                                                    
+                                                                                                         
+    var options = {                                                                                      
+      message: message,                                                                                  
+      length: message.length                                                                             
+    };                                                                                                   
+                                                                                                         
+    opendkim.chunk(options, function (err, result) {                                                     
+      if (err) {                                                                                         
+        return callback(err, result);                                                                    
+      }                                                                                                  
+                                                                                                         
+      opendkim.chunk_end(function (err, result) {                                                        
+        if (err) {                                                                                       
+          console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                               
+          return callback(err, result);                                                                  
+        }                                                                                                
+                                                                                                         
+        return callback(err, result);                                                                    
+      });                                                                                                
+    });                                                                                                  
+  });                                                                                                    
+}                                                                                                        
+                                                                                                         
+verify(message, function (err, result) {                                                                 
+  if (err) {                                                                                             
+    // handle error                                                                                      
+    console.log(err);                                                                                    
+    return;                                                                                              
+  }                                                                                                      
+                                                                                                         
+  // success
+});
 ```
