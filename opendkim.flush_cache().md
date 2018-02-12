@@ -20,10 +20,9 @@ Type: `undefined`
 ```js                                                                                                    
 const OpenDKIM = require('node-opendkim');                                                               
                                                                                                          
-async function foo() {                                                                         
-  var opendkim = new OpenDKIM();                                                                         
-                                                                                                         
-  try {                                                                                                  
+async function foo() {                                                                                             
+  try {
+    var opendkim = new OpenDKIM();
     var records = await opendkim.flush_cache();
 
     if (records) {
@@ -61,14 +60,14 @@ function foo_sync() {
 ```js
 const OpenDKIM = require('node-opendkim');
 
-function foo(callback) {
+function flush_cache(callback) {
   var opendkim = new OpenDKIM();
   opendkim.flush_cache(function (err, result) {
     callback(err, result);
   });
 }
 
-foo(function (err, result) {
+flush_cache(function (err, records) {
   if (err) {
     // handle error
     console.log(err);
@@ -76,7 +75,7 @@ foo(function (err, result) {
   }
 
   if (records) {
-    console.log('flushed ' + result + ' records');
+    console.log('flushed ' + records + ' records');
   } else {
     console.log('cache is off');
   }
