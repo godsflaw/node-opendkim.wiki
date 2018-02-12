@@ -37,7 +37,7 @@ async function verify(header, body) {
     });                                                                                                  
     await opendkim.eom();                                                                                
   } catch (err) {                                                                                        
-    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                     
     console.log(err);                                                                                    
   }                                                                                                      
 }                                                                                                        
@@ -64,7 +64,7 @@ function verify_sync(header, body) {
     });                                                                                                  
     opendkim.eom_sync();                                                                                 
   } catch (err) {                                                                                        
-    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                     
     console.log(err);                                                                                    
   }                                                                                                      
 }                                                                                                        
@@ -108,11 +108,13 @@ function verify(header, body, callback) {
           }                                                                                              
                                                                                                          
           opendkim.eom(function (err, result) {                                                          
-            if (err) {                                                                                   
-              console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                           
-              return callback(err, result);                                                              
-            }                                                                                            
-                                                                                                         
+            if (err) {                                                                                       
+              var error = new Error(                                                                         
+                opendkim.sig_geterrorstr(opendkim.sig_geterror())                                            
+              );                                                                                             
+              return callback(error, result);                                                                
+            }
+
             return callback(err, result);                                                                
         });                                                                                              
       });                                                                                                
