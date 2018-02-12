@@ -94,8 +94,7 @@ var opendkim = new OpenDKIM();
                                                                                                          
 verify(opendkim, message, function (err, result) {                                                       
   if (err) {                                                                                             
-    return console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                               
-    console.log(err);                                                                                    
+    return console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                                                                    
   }                                                                                                      
                                                                                                          
   // success                                                                                             
