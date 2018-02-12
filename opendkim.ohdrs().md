@@ -32,7 +32,7 @@ async function verify(message) {
       console.log(zheaders[i]);                                                                          
     }                                                                                                    
   } catch (err) {                                                                                        
-    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                     
     console.log(err);                                                                                    
   }                                                                                                      
 }                                                                                                        
@@ -58,7 +58,7 @@ function verify_sync(message) {
       console.log(zheaders[i]);                                                                          
     }                                                                                                    
   } catch (err) {                                                                                        
-    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                                     
+    console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                     
     console.log(err);                                                                                    
   }                                                                                                      
 }                                                                                                        
@@ -68,9 +68,7 @@ function verify_sync(message) {
 ```js                                                                                                    
 const OpenDKIM = require('node-opendkim');                                                               
                                                                                                          
-function verify(message, callback) {                                                                     
-  var opendkim = new OpenDKIM();                                                                         
-                                                                                                         
+function verify(opendkim, message, callback) {
   opendkim.verify({id: undefined}, function (err, result) {                                              
     if (err) {                                                                                           
       return callback(err, result);                                                                      
@@ -87,8 +85,7 @@ function verify(message, callback) {
       }                                                                                                  
                                                                                                          
       opendkim.chunk_end(function (err, result) {                                                        
-        if (err) {                                                                                       
-          console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()););                               
+        if (err) {                                                                                                                     
           return callback(err, result);                                                                  
         }                                                                                                
                                                                                                          
@@ -99,12 +96,12 @@ function verify(message, callback) {
     });                                                                                                  
   });                                                                                                    
 }                                                                                                        
+
+var opendkim = new OpenDKIM();
                                                                                                          
-verify(message, function (err, zheaders) {                                                               
+verify(opendkim, message, function (err, zheaders) {                                                               
   if (err) {                                                                                             
-    // handle error                                                                                      
-    console.log(err);                                                                                    
-    return;                                                                                              
+    return console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                                                                                              
   }                                                                                                      
                                                                                                          
   // success                                                                                             
