@@ -99,7 +99,7 @@ function verify(opendkim, message, callback) {
                                                                                                          
 var opendkim = new OpenDKIM();                                                                           
                                                                                                          
-verify(opendkim, message, function (err, domain) {                                                       
+verify(opendkim, message, function (err, result) {                                                       
   if (err) {                                                                                             
     return console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                               
   }                                                                                                      
