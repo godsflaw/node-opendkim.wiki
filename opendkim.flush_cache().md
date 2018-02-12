@@ -26,7 +26,7 @@ async function foo() {
     var records = await opendkim.flush_cache();
 
     if (records) {
-      console.log('flushed ' + result + ' records');
+      console.log('flushed ' + records + ' records');
     } else {
       console.log('cache is off');
     }
@@ -46,7 +46,7 @@ function foo_sync() {
     var records = opendkim.flush_cache_sync();
 
     if (records) {
-      console.log('flushed ' + result + ' records');
+      console.log('flushed ' + records + ' records');
     } else {
       console.log('cache is off');
     }
