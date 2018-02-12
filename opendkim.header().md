@@ -68,65 +68,45 @@ function verify_sync(header, body) {
     console.log(err);                                                                                    
   }                                                                                                      
 }                                                                                                        
-```                                                                                                      
+```
+
 ## EXAMPLE (errback)                                                                                     
                                                                                                          
 ```js                                                                                                    
 const OpenDKIM = require('node-opendkim');                                                               
                                                                                                          
-function verify(header, body, callback) {                                                                
-  var opendkim = new OpenDKIM();                                                                         
-                                                                                                         
+function verify(opendkim, message, callback) {                                                           
   opendkim.verify({id: undefined}, function (err, result) {                                              
     if (err) {                                                                                           
       return callback(err, result);                                                                      
     }                                                                                                    
                                                                                                          
-    var header_obj = {                                                                                   
-      header: header,                                                                                    
-      length: header.length                                                                              
+    var options = {                                                                                      
+      message: message,                                                                                  
+      length: message.length                                                                             
     };                                                                                                   
                                                                                                          
-    opendkim.header(header_obj, function (err, result) {                                                 
+    opendkim.chunk(options, function (err, result) {                                                     
       if (err) {                                                                                         
         return callback(err, result);                                                                    
       }                                                                                                  
                                                                                                          
-      opendkim.eoh(function (err, result) {                                                              
+      opendkim.chunk_end(function (err, result) {                                                        
         if (err) {                                                                                       
           return callback(err, result);                                                                  
         }                                                                                                
                                                                                                          
-        var body_obj = {                                                                                 
-          body: body,                                                                                    
-          length: body.length                                                                            
-        };                                                                                               
-                                                                                                         
-        opendkim.body(body_obj, function (err, result) {                                                 
-          if (err) {                                                                                     
-            return callback(err, result);                                                                
-          }                                                                                              
-                                                                                                         
-          opendkim.eom(function (err, result) {                                                          
-            if (err) {                                                                                       
-              var error = new Error(                                                                         
-                opendkim.sig_geterrorstr(opendkim.sig_geterror())                                            
-              );                                                                                             
-              return callback(error, result);                                                                
-            }
-
-            return callback(err, result);                                                                
-        });                                                                                              
+        return callback(err, result);                                                                    
       });                                                                                                
     });                                                                                                  
   });                                                                                                    
 }                                                                                                        
                                                                                                          
-verify(header, body, function (err, result) {                                                            
+var opendkim = new OpenDKIM();                                                                           
+                                                                                                         
+verify(opendkim, message, function (err, domain) {                                                       
   if (err) {                                                                                             
-    // handle error                                                                                      
-    console.log(err);                                                                                    
-    return;                                                                                              
+    return console.log(opendkim.sig_geterrorstr(opendkim.sig_geterror()));                               
   }                                                                                                      
                                                                                                          
   // success                                                                                             
