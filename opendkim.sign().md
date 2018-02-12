@@ -103,9 +103,7 @@ function sign(message, callback) {
                                                                                                          
 sign(message, function (err, result) {                                                                   
   if (err) {                                                                                             
-    // handle error                                                                                      
-    console.log(err);                                                                                    
-    return;                                                                                              
+    return console.log(err);                                                                                    
   }                                                                                                      
                                                                                                          
   // success                                                                                             
