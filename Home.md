@@ -23,6 +23,7 @@ A native binding to [libopendkim](http://www.opendkim.org/libopendkim/).
 * [opendkim.tmpdir()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.tmpdir()): get/set tmp dir.
 
 ## API Verifying
+* [opendkim.diffheaders()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.diffheaders()): Compare original headers to received headers and look for approximate matches to identify header munging in order to explain verification failures.
 * [opendkim.get_signature()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.get_signature()): sets the signature info handle.
 * [opendkim.ohdrs()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.ohdrs()): Retrieve the original header set from the "z=" tag in a received signature if present.
 * [opendkim.sig_getcanonlen()](https://github.com/godsflaw/node-opendkim/wiki/opendkim.sig_getcanonlen()): get the canonicalized message length from the signature handle and message.
